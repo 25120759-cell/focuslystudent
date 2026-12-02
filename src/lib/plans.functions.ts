@@ -2,10 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
-const ADMIN_EMAILS = new Set(["afhaigh76@gmail.com", "25120759@sunwayeducation.info"]);
-
-async function ensureAdmin(userId: string, email?: string | null) {
-  if (email && ADMIN_EMAILS.has(email.toLowerCase())) return;
+async function ensureAdmin(userId: string, _email?: string | null) {
   const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
   const { data, error } = await (supabaseAdmin as any)
     .from("user_roles")

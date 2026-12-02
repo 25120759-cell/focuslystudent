@@ -4,7 +4,9 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 function makeToken() {
-  return `${Math.random().toString(36).slice(2, 10)}${Date.now().toString(36)}`;
+  const b = new Uint8Array(24);
+  crypto.getRandomValues(b);
+  return Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
 }
 
 export const listDocs = createServerFn({ method: "GET" })

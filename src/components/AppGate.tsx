@@ -17,7 +17,7 @@ export function AppGate({ children }: { children: ReactNode }) {
   useEffect(() => {
     let alive = true;
     const load = async () => {
-      const { data } = await supabase.from("app_settings").select("*").eq("id", 1).maybeSingle();
+      const { data } = await supabase.rpc("get_app_settings");
       if (alive && data) setSettings({ ...DEFAULT_SETTINGS, ...(data as any) });
       if (user) {
         const { data: s } = await supabase.from("account_suspensions").select("reason, suspended_until").eq("user_id", user.id).maybeSingle();

@@ -9,6 +9,7 @@ import { exportAuthorshipPdf } from "@/lib/authorship-pdf";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { PublicHeader } from "@/components/PublicHeader";
+import DOMPurify from "dompurify";
 
 
 export const Route = createFileRoute("/docs/share/$token")({
@@ -221,7 +222,7 @@ function SharedDoc() {
           <div className="text-[11px] text-muted-foreground mt-1">Last edited {new Date(doc.updated_at).toLocaleString()}</div>
           <div
             className="prose prose-base dark:prose-invert max-w-none mt-6"
-            dangerouslySetInnerHTML={{ __html: doc.content_html || "<em>(empty)</em>" }}
+            dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(doc.content_html || "<em>(empty)</em>") }}
           />
         </article>
 

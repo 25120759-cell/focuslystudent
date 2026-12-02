@@ -1353,6 +1353,30 @@ export type Database = {
     Functions: {
       admin_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       app_blocked: { Args: { _user_id: string }; Returns: boolean }
+      app_settings_public: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          ai_enabled: boolean
+          banner_message: string
+          banner_tone: string
+          doc_sharing_enabled: boolean
+          free_daily_ai_limit: number | null
+          id: number
+          maintenance_message: string
+          maintenance_mode: boolean
+          packs_enabled: boolean
+          social_posting_enabled: boolean
+          trading_enabled: boolean
+          updated_at: string
+          updated_by: string | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "app_settings"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       assignment_classroom: {
         Args: { _assignment_id: string }
         Returns: string
@@ -1361,6 +1385,7 @@ export type Database = {
         Args: { _doc_id: string; _user_id: string }
         Returns: string
       }
+      get_app_settings: { Args: Record<PropertyKey, never>; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

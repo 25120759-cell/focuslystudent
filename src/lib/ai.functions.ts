@@ -266,7 +266,10 @@ export const aiSupport = createServerFn({ method: "POST" })
       model,
       messages: [
         { role: "system", content: SUPPORT_PROMPT },
-        ...data.history.map((m) => ({ role: m.role, content: m.content })),
+        // Earlier turns are client-supplied, so pass them as quoted context, never as assistant messages.
+        ...(data.history.length
+          ? [{ role: "user" as const, content: `Earlier conversation (as reported by the user's browser, may be inaccurate):\n${data.history.map((m) => `${m.role === "assistant" ? "Support" : "User"}: ${m.content}`).join("\n")}` }]
+          : []),
         { role: "user", content: data.message },
       ],
     });
@@ -280,9 +283,6 @@ export const aiSupport = createServerFn({ method: "POST" })
 // ---- Admin ----
 
 async function requireAdmin(supabase: any, userId: string) {
-  const { data: userData } = await supabase.auth.getUser();
-  const email = userData?.user?.email?.toLowerCase();
-  if (email === "afhaigh76@gmail.com" || email === "25120759@sunwayeducation.info") return;
   const { data } = await supabase.from("user_roles").select("role").eq("user_id", userId).eq("role", "admin").maybeSingle();
   if (!data) throw new Error("Admin only.");
 }

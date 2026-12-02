@@ -27,7 +27,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
 };
 
 export async function loadSettings(supabase: any): Promise<AppSettings> {
-  const { data } = await supabase.from("app_settings").select("*").eq("id", 1).maybeSingle();
+  const { data } = await supabase.rpc("get_app_settings");
   return { ...DEFAULT_SETTINGS, ...(data ?? {}) };
 }
 

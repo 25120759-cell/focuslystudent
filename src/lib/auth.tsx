@@ -2,8 +2,6 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 
-const ADMIN_EMAILS = new Set(["afhaigh76@gmail.com", "25120759@sunwayeducation.info"]);
-
 interface AuthCtx {
   user: User | null;
   session: Session | null;
@@ -25,9 +23,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const resolveAdmin = (u: User | null) => {
       if (!u) { setIsAdmin(false); return; }
-      // hardcoded owner emails always treated as admin (so the nav shows the admin pill
-      // even before/while user_roles propagation completes)
-      if (u.email && ADMIN_EMAILS.has(u.email.toLowerCase())) { setIsAdmin(true); return; }
       setTimeout(async () => {
         const { data } = await supabase
           .from("user_roles").select("role").eq("user_id", u.id).eq("role", "admin").maybeSingle();
