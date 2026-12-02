@@ -158,12 +158,11 @@ function NotesPage() {
   const isPro = creds?.plan === "pro";
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6 rise-in">
+    <div className="workspace workspace-page max-w-4xl rise-in">
       <PageHeader
-        eyebrow="Revision, distilled"
+        eyebrow="AI study notes"
         icon={Brain}
-        title="AI Study"
-        accent="Notes"
+        title="Notes, distilled."
         description="Paste notes — get a summary, flashcards, and a quiz. Saved offline automatically."
         actions={
           <>

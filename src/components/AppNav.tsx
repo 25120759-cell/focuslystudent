@@ -85,7 +85,7 @@ export function AppNav() {
         <Link to="/app" className="group flex shrink-0 items-baseline gap-2">
           <img src={cogniMark} alt="" className="h-7 w-7 self-center object-contain transition-transform duration-500 group-hover:scale-110" />
           <span className="font-display text-lg font-semibold tracking-tight">Cogni</span>
-          <Sparkles className="h-3.5 w-3.5 text-gold transition-transform duration-500 group-hover:rotate-180" />
+          <Sparkles className="h-3.5 w-3.5 text-primary transition-transform duration-500 group-hover:rotate-180" />
         </Link>
 
         {/* Sticky pill bar — every destination in one animated rail */}

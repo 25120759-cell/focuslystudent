@@ -1,12 +1,13 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
+import cogniMark from "@/assets/cogni-mark.png";
 
 interface PageHeaderProps {
   /** small uppercase label above the title */
   eyebrow?: string;
   title: ReactNode;
-  /** rendered in italic-accent after the title */
+  /** rendered after the title in the brand colour */
   accent?: string;
   description?: ReactNode;
   icon?: LucideIcon;
@@ -15,64 +16,62 @@ interface PageHeaderProps {
 }
 
 /**
- * Shared editorial page header for signed-in surfaces.
- * Mirrors the landing page vocabulary: eyebrow → display headline with an
- * italic accent → lede → hairline rule.
+ * Shared signed-in page header in the landing page's language:
+ * kicker → large display headline that rises in word by word → lede, with the Cogni mark.
  */
 export function PageHeader({ eyebrow, title, accent, description, icon: Icon, actions, className = "" }: PageHeaderProps) {
+  const reduce = useReducedMotion();
+  const words = typeof title === "string" ? title.split(" ") : null;
   return (
-    <header className={`relative ${className}`}>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="min-w-0">
-          {eyebrow && (
-            <motion.div
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35 }}
-              className="eyebrow flex items-center gap-2"
-            >
-              {Icon && <Icon className="h-3.5 w-3.5" />}
-              {eyebrow}
-            </motion.div>
-          )}
-          <motion.h1
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.04 }}
-            className="mt-2 font-display text-3xl md:text-4xl font-semibold tracking-tight leading-[1.1]"
+    <header className={`workspace workspace-overview ${className}`}>
+      <div className="min-w-0 max-w-3xl">
+        {eyebrow && (
+          <p className="workspace-kicker mb-3 flex items-center gap-2">
+            {Icon && <Icon className="h-3.5 w-3.5" aria-hidden />}
+            {eyebrow}
+          </p>
+        )}
+        <h1 className="workspace-heading font-display" aria-label={words ? `${title}${accent ? ` ${accent}` : ""}` : undefined}>
+          {words
+            ? words.map((w, i) => (
+                <motion.span
+                  key={i}
+                  aria-hidden
+                  className="inline-block"
+                  initial={reduce ? false : { opacity: 0, y: 18, filter: "blur(6px)" }}
+                  animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                  transition={{ duration: 0.6, delay: 0.06 * i, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {w}{i < words.length - 1 ? "\u00a0" : ""}
+                </motion.span>
+              ))
+            : title}
+          {accent && <span className="text-muted-foreground" aria-hidden={!!words}> {accent}</span>}
+        </h1>
+        {description && (
+          <motion.p
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.6, delay: 0.25 }}
+            className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground"
           >
-            {title}
-            {accent && <em className="not-italic text-primary"> {accent}</em>}
-          </motion.h1>
-          {description && (
-            <motion.p
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.12 }}
-              className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground"
-            >
-              {description}
-            </motion.p>
-          )}
-        </div>
-        {actions && (
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            className="flex flex-wrap items-center gap-2"
-          >
-            {actions}
-          </motion.div>
+            {description}
+          </motion.p>
         )}
       </div>
-      <motion.div
-        initial={{ scaleX: 0 }}
-        animate={{ scaleX: 1 }}
-        transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-        style={{ transformOrigin: "left" }}
-        className="hairline mt-5"
-      />
+      <div className="flex flex-wrap items-center gap-3">
+        {actions}
+        {!actions && (
+          <motion.img
+            src={cogniMark}
+            alt=""
+            className="workspace-mark hidden sm:block"
+            initial={reduce ? false : { opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ type: "spring", stiffness: 140, damping: 18, delay: 0.2 }}
+          />
+        )}
+      </div>
     </header>
   );
 }

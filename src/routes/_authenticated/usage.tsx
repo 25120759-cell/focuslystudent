@@ -105,7 +105,7 @@ function UsagePage() {
           <div className="flex items-center justify-between flex-wrap gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <Crown className={`h-4 w-4 ${credits.plan === "max" ? "text-gold" : credits.plan === "pro" ? "text-primary" : "text-muted-foreground"}`} />
+                <Crown className={`h-4 w-4 ${credits.plan === "max" ? "text-primary" : credits.plan === "pro" ? "text-primary" : "text-muted-foreground"}`} />
                 <span className="font-display text-lg font-semibold capitalize">{credits.plan} plan</span>
               </div>
               <p className="text-xs text-muted-foreground mt-1">

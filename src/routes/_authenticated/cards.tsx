@@ -172,12 +172,11 @@ function CardsPage() {
   const canOpen = wallet && wallet.coins >= wallet.packCost && wallet.packsOpened < wallet.packLimit;
 
   return (
-    <div className="space-y-6 max-w-5xl mx-auto rise-in">
+    <div className="workspace workspace-page max-w-5xl rise-in">
       <PageHeader
-        eyebrow="Collect · trade · flex"
+        eyebrow="Cards · collect and trade"
         icon={Sparkles}
-        title="Cogni"
-        accent="Cards"
+        title="Your collection."
         description="Earn coins by studying, open packs, and hunt the one-of-a-million Eclipse card."
         actions={wallet ? (
           <div className="flex items-center gap-2">

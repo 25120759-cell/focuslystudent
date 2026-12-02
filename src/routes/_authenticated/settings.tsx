@@ -1,3 +1,4 @@
+import { PageHeader } from "@/components/app/PageHeader";
 import { RouteError } from "@/components/app/States";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -60,12 +61,11 @@ function SettingsPage() {
   }
 
   return (
-    <div className="max-w-6xl mx-auto grid gap-8 md:grid-cols-[220px_1fr] rise-in">
+    <div className="workspace workspace-page rise-in">
+      <PageHeader eyebrow="Settings" title="Make it yours." description="Appearance, reminders, the study timer and your account, all in one place." />
+      <div className="grid gap-10 md:grid-cols-[200px_minmax(0,1fr)]">
       <aside className="md:sticky md:top-24 md:self-start">
-        <div className="eyebrow mb-1.5">Preferences</div>
-        <h1 className="font-display text-2xl font-semibold">Settings</h1>
-        <div className="hairline my-4" />
-        <nav className="flex md:flex-col gap-1 overflow-x-auto pb-2 md:pb-0">
+        <nav aria-label="Settings sections" className="flex md:flex-col gap-1 overflow-x-auto pb-2 md:pb-0">
           {SECTIONS.map((sec) => {
             const Icon = sec.icon;
             const isActive = active === sec.id;
@@ -84,7 +84,7 @@ function SettingsPage() {
         </nav>
       </aside>
 
-      <div className="space-y-6">
+      <div className="workspace-surface px-6 sm:px-8">
         <Section id="appearance" title="Appearance" desc="Theme and visual style of the app.">
           <Row label={t("colorMode")}>
             <Seg<Theme> value={s.theme} options={[{ v: "light", label: t("light") }, { v: "dark", label: t("dark") }]} onChange={(v) => patch({ theme: v })} />
@@ -166,15 +166,18 @@ function SettingsPage() {
           </div>
         </Section>
       </div>
+      </div>
     </div>
   );
 }
 
 function Section({ id, title, desc, children }: { id: string; title: string; desc: string; children: React.ReactNode }) {
   return (
-    <motion.section id={id} initial={{ opacity: 0, y: 6 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="paper-raised p-6 scroll-mt-24">
-      <h2 className="font-display text-xl font-semibold">{title}</h2>
-      <p className="text-xs text-muted-foreground mt-1 mb-4">{desc}</p>
+    <motion.section id={id} initial={{ opacity: 0, y: 6 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="workspace-row grid gap-4 scroll-mt-24 sm:grid-cols-[220px_minmax(0,1fr)]">
+      <div>
+        <h2 className="font-display text-xl font-medium">{title}</h2>
+        <p className="text-sm text-muted-foreground mt-1">{desc}</p>
+      </div>
       <div className="space-y-3">{children}</div>
     </motion.section>
   );

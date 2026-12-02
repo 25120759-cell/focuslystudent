@@ -344,7 +344,7 @@ function AssignmentDetail() {
         <div className="flex items-center justify-between mb-3 gap-3 flex-wrap">
           <h2 className="font-display text-lg font-semibold flex items-center gap-2">
             <Sparkles className="h-4 w-4 text-primary" /> AI Breakdown
-            {creds?.plan === "max" && <span className="text-[10px] inline-flex items-center gap-1 text-gold"><Crown className="h-3 w-3" /> MAX</span>}
+            {creds?.plan === "max" && <span className="text-[10px] inline-flex items-center gap-1 text-primary"><Crown className="h-3 w-3" /> MAX</span>}
           </h2>
           <div className="flex items-center gap-2 flex-wrap">
             {breakdown && (

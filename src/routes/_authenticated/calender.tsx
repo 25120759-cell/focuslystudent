@@ -50,11 +50,11 @@ function CalendarPage() {
   const monthName = first.toLocaleString(undefined, { month: "long", year: "numeric" });
 
   return (
-    <div className="space-y-6 rise-in">
+    <div className="workspace workspace-page rise-in">
       <PageHeader
-        eyebrow="The month ahead"
+        eyebrow="Calendar"
         icon={CalendarDays}
-        title={t("calender")}
+        title="Your month, mapped."
         description="Every deadline plotted so nothing arrives by surprise."
         actions={
           <div className="flex items-center gap-1.5">

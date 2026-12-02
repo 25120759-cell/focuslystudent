@@ -48,25 +48,25 @@
   --shadow-product: 0 30px 80px -35px color-mix(in oklab, var(--foreground) 30%, transparent);
   --base-font-size: 16px;
   --radius: 1rem;
-  /* Light: warm sand — bone paper, deep-navy ink, muted gold accent */
-  --background: oklch(0.902 0.017 85);        /* #E8E4D8 bone */
+  /* Light: landing ivory paper, navy ink */
+  --background: oklch(0.965 0.011 85);        /* landing ivory */
   --foreground: oklch(0.235 0.045 258);       /* #0F1B2D deep navy */
-  --card: oklch(0.988 0.008 90);              /* #FFFDF7 warm white */
+  --card: oklch(0.993 0.004 85);              /* paper white */
   --card-foreground: oklch(0.235 0.045 258);
-  --popover: oklch(0.988 0.008 90);
+  --popover: oklch(0.993 0.004 85);
   --popover-foreground: oklch(0.235 0.045 258);
   --primary: oklch(0.34 0.075 253);           /* #1E3A5F navy */
   --primary-foreground: oklch(0.938 0.014 85);
-  --secondary: oklch(0.94 0.012 85);
+  --secondary: oklch(0.935 0.014 255);
   --secondary-foreground: oklch(0.34 0.075 253);
-  --muted: oklch(0.87 0.017 85);
-  --muted-foreground: oklch(0.44 0.03 258);
-  --accent: oklch(0.855 0.09 78);             /* #F2C879 gold, softened */
+  --muted: oklch(0.93 0.01 255);
+  --muted-foreground: oklch(0.46 0.03 258);
+  --accent: oklch(0.925 0.02 255);             /* soft navy wash */
   --accent-foreground: oklch(0.235 0.045 258);
   --destructive: oklch(0.55 0.2 25);
   --destructive-foreground: oklch(0.988 0.008 90);
-  --border: oklch(0.82 0.02 85);
-  --input: oklch(0.86 0.015 85);
+  --border: oklch(0.88 0.012 258);
+  --input: oklch(0.88 0.012 258);
   --ring: oklch(0.34 0.075 253);
   --tt-blue: oklch(0.9 0.045 245);
   --tt-purple: oklch(0.88 0.045 300);
@@ -77,26 +77,26 @@
 }
 
 .dark {
-  /* Dark: navy paper, bone ink, gold accent */
-  --background: oklch(0.235 0.045 258);       /* #0F1B2D */
-  --foreground: oklch(0.902 0.017 85);        /* bone */
-  --card: oklch(0.28 0.05 258);
+  /* Dark: landing night, ivory ink */
+  --background: oklch(0.21 0.039 258);        /* landing night */
+  --foreground: oklch(0.965 0.011 85);        /* landing ivory */
+  --card: oklch(0.255 0.042 258);
   --card-foreground: oklch(0.902 0.017 85);
-  --popover: oklch(0.28 0.05 258);
+  --popover: oklch(0.255 0.042 258);
   --popover-foreground: oklch(0.902 0.017 85);
-  --primary: oklch(0.83 0.11 78);             /* gold */
-  --primary-foreground: oklch(0.235 0.045 258);
+  --primary: oklch(0.965 0.011 85);             /* ivory */
+  --primary-foreground: oklch(0.21 0.039 258);
   --secondary: oklch(0.32 0.055 258);
   --secondary-foreground: oklch(0.902 0.017 85);
   --muted: oklch(0.3 0.05 258);
   --muted-foreground: oklch(0.72 0.02 85);
-  --accent: oklch(0.5 0.11 78);
+  --accent: oklch(0.32 0.045 258);
   --accent-foreground: oklch(0.98 0.01 85);
   --destructive: oklch(0.62 0.22 25);
   --destructive-foreground: oklch(0.988 0.008 90);
   --border: oklch(0.36 0.05 258);
   --input: oklch(0.34 0.05 258);
-  --ring: oklch(0.83 0.11 78);
+  --ring: oklch(0.8 0.03 255);
   --tt-blue: oklch(0.4 0.09 240);
   --tt-purple: oklch(0.4 0.09 300);
   --tt-teal: oklch(0.4 0.09 190);
@@ -162,8 +162,7 @@ html { font-size: var(--base-font-size); }
 @utility app-canvas {
   position: relative;
   background-image:
-    radial-gradient(900px 480px at 8% -8%, color-mix(in oklab, var(--primary) 8%, transparent), transparent 62%),
-    radial-gradient(700px 420px at 108% 4%, color-mix(in oklab, var(--gold) 20%, transparent), transparent 60%);
+    radial-gradient(900px 480px at 8% -8%, color-mix(in oklab, var(--primary) 6%, transparent), transparent 62%);
   background-attachment: fixed;
 }
 
@@ -380,3 +379,9 @@ html { font-size: var(--base-font-size); }
   .community-art { margin: 0 auto 32px; width: min(100%, 330px); }
   .public-article { font-size: 16px; }
 }
+
+/* Shared signed-in page header, matching the landing's large editorial type */
+.workspace-mark { width: 56px; height: 56px; object-fit: contain; flex-shrink: 0; }
+.dark .workspace-mark { filter: brightness(0) invert(1); }
+.workspace-page { max-width: 72rem; margin-inline: auto; display: flex; flex-direction: column; gap: 40px; }
+.workspace-page .paper, .workspace-page .paper-raised { border-radius: 8px; box-shadow: var(--workspace-shadow); }

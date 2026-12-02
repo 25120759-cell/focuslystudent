@@ -74,12 +74,11 @@ function AdminPage() {
   }
 
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6 rise-in">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="workspace workspace-page rise-in">
       <PageHeader
-        eyebrow="Staff only"
+        eyebrow="Admin · staff only"
         icon={Shield}
-        title="Admin"
-        accent="console"
+        title="Run the room."
         description="Change plans, mint redeem codes, then publish AI-drafted posts from Updates."
         actions={
           <Link to="/updates" className="inline-flex items-center gap-1.5 rounded-full border border-border/70 px-3.5 py-1.5 text-xs font-medium transition-colors hover:bg-accent/40">

@@ -27,11 +27,11 @@ function SocialPage() {
   const [tab, setTab] = useState<"feed" | "dms">("feed");
 
   return (
-    <div className="space-y-6 max-w-3xl mx-auto rise-in">
+    <div className="workspace workspace-page max-w-3xl rise-in">
       <PageHeader
-        eyebrow="The common room"
+        eyebrow="Social"
         icon={Users}
-        title="Social"
+        title="The common room."
         description="Share a win, ask for help, or message a classmate directly."
         actions={
           <div className="inline-flex rounded-full border border-border/70 p-1 text-xs">

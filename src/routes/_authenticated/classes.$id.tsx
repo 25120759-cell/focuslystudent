@@ -89,7 +89,7 @@ function ClassDetail() {
   const c = data.classroom;
 
   return (
-    <div className="space-y-8 rise-in">
+    <div className="workspace workspace-page rise-in">
       <Link to="/classes" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
         <ArrowLeft className="h-3.5 w-3.5" /> All classes
       </Link>
